@@ -169,8 +169,14 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
         engine="python"
 )
 
+    df.columns = [
+        str(c).replace("\ufeff", "").strip().lower()
+        for c in df.columns
+]
+
     if "abstrakt" not in df.columns:
         st.error("CSV súbor musí obsahovať stĺpec 'abstrakt'.")
+        st.write("Načítané stĺpce:", list(df.columns))
         st.stop()
 
     abstracts = (
