@@ -337,7 +337,11 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         st.error("Váhy musia byť v rozsahu 1 až 3.")
         st.stop()
 
-    ai_weights = dict(zip(df_ai["pojem"], df_ai["vaha"]))
+    ai_weights = (
+        df_ai.groupby("pojem", sort=False)["vaha"]
+        .mean()
+        .to_dict()
+)
 
     words_counter = {
         word: weight ** 2
