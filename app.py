@@ -22,13 +22,62 @@ if not model:
     st.error("Nepodarilo sa načítať UDPipe model! Skontroluj cestu a súbor v repozitári.")
     st.stop()
 
-def lemmatize_words_udpipe(text):
+def lemmatize_sentences_udpipe(text):
     """
-    Vstup: text ako string
-    Výstup: zoznam lematizovaných slov
+    Vstup: text jedného abstraktu
+    Výstup: zoznam skupín lematizovaných slov,
+    pričom sa zachovávajú hranice viet a interpunkcie.
     """
-    pipeline = ufal.udpipe.Pipeline(model, "tokenize", ufal.udpipe.Pipeline.DEFAULT, ufal.udpipe.Pipeline.DEFAULT, "conllu")
+    pipeline = ufal.udpipe.Pipeline(
+        model,
+        "tokenize",
+        ufal.udpipe.Pipeline.DEFAULT,
+        ufal.udpipe.Pipeline.DEFAULT,
+        "conllu"
+    )
+
     processed = pipeline.process(text)
+
+    sequences = []
+    current_sequence = []
+
+    for line in processed.split("\n"):
+
+        if line.strip() == "":
+            if current_sequence:
+                sequences.append(current_sequence)
+                current_sequence = []
+            continue
+
+        if line.startswith("#"):
+            continue
+
+        parts = line.split("\t")
+
+        if len(parts) < 4:
+            continue
+
+        token_id = parts[0]
+        upos = parts[3]
+
+        # Preskočenie viacslovných a pomocných tokenov
+        if "-" in token_id or "." in token_id:
+            continue
+
+        # Interpunkcia ukončí aktuálnu skupinu slov
+        if upos == "PUNCT":
+            if current_sequence:
+                sequences.append(current_sequence)
+                current_sequence = []
+            continue
+
+        lemma = parts[2].lower()
+        current_sequence.append(lemma)
+
+    if current_sequence:
+        sequences.append(current_sequence)
+
+    return sequences
     
     lemmas = []
     for line in processed.split("\n"):
@@ -103,10 +152,29 @@ slovak_stopwords = [
 ]
 
 if uploaded_file and input_mode == "Tradičné spracovanie textu":
-    df = pd.read_csv(uploaded_file)
-    text = " ".join(df["abstrakt"].astype(str))
 
-    words = re.findall(r"\b\w+\b", text.lower())
+    df = pd.read_csv(uploaded_file)
+
+    if "abstrakt" not in df.columns:
+        st.error("CSV súbor musí obsahovať stĺpec 'abstrakt'.")
+        st.stop()
+
+    abstracts = df["abstrakt"].dropna().astype(str)
+
+    # Lematizácia každého abstraktu samostatne
+    sequences = []
+
+    for abstract in abstracts:
+        sequences.extend(lemmatize_sentences_udpipe(abstract))
+
+    # Zoznam všetkých lem pre štatistiky
+    lemmas = [
+        word
+        for sequence in sequences
+        for word in sequence
+    ]
+
+    text = " ".join(abstracts)
     
     st.subheader("Štatistiky datasetu")
     lemmas = words
@@ -117,9 +185,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     text = " ".join(df["abstrakt"].astype(str))
 
     # 3. lematizácia
-    lemmas = lemmatize_words_udpipe(text)
-
-    # 4. základné štatistiky
+    # Základné štatistiky
     num_tokens = len(re.findall(r"\b\w+\b", text.lower()))
     num_lemmas = len(lemmas)
     num_unique_lemmas = len(set(lemmas))
@@ -130,58 +196,55 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     col3.metric("Lemy", num_lemmas)
     col4.metric("Unikátne lemy", num_unique_lemmas)
 
-    # 1. TEXT
-    text = " ".join(df["abstrakt"].astype(str))
-
-    # 2. LEMATIZÁCIA
-    lemmas = lemmatize_words_udpipe(text)
-    
-    # 3. STOP SLOVÁ
-    custom_stopwords = [
-        w.strip().lower()
-        for w in stopwords_input.split(",")
-        if w.strip()
-    ]
-
-    all_stopwords = set(slovak_stopwords + custom_stopwords)
-
-    filtered_lemmas = [
-        w for w in lemmas
-        if w not in all_stopwords and len(w) > 2
+  # STOP SLOVÁ
+custom_stopwords = [
+    w.strip().lower()
+    for w in stopwords_input.split(",")
+    if w.strip()
 ]
 
-    # 3. frekvencie
-    if ngram_type == "Jednoslovné":
+all_stopwords = set(slovak_stopwords + custom_stopwords)
 
-        words_counter = Counter(filtered_lemmas)
+# FILTROVANIE A TVORBA VÝRAZOV
+if ngram_type == "Jednoslovné":
 
-    elif ngram_type == "Bigramy":
+    filtered_lemmas = [
+        word
+        for word in lemmas
+        if word not in all_stopwords and len(word) > 2
+    ]
 
-        text_for_ngrams = " ".join(filtered_lemmas)
+    words_counter = Counter(filtered_lemmas)
 
-        vectorizer = CountVectorizer(
-            ngram_range=(2, 2)
-    )
+elif ngram_type == "Bigramy":
 
-        X = vectorizer.fit_transform([text_for_ngrams])
+    words_counter = Counter()
 
-        words_list = vectorizer.get_feature_names_out()
-        counts = X.toarray().sum(axis=0)
+    for sequence in sequences:
+        for i in range(len(sequence) - 1):
 
-        words_counter = Counter(
-            dict(zip(words_list, counts))
-    )
+            phrase = sequence[i:i + 2]
 
-    else:  # Trigramy
+            if all(
+                word not in all_stopwords and len(word) > 2
+                for word in phrase
+            ):
+                words_counter[" ".join(phrase)] += 1
 
-        text_for_ngrams = " ".join(filtered_lemmas)
+else:  # Trigramy
 
-        vectorizer = CountVectorizer(
-            ngram_range=(3, 3)
-    )
+    words_counter = Counter()
 
-        X = vectorizer.fit_transform([text_for_ngrams])
+    for sequence in sequences:
+        for i in range(len(sequence) - 2):
 
+            phrase = sequence[i:i + 3]
+
+            if all(
+                word not in all_stopwords and len(word) > 2
+                for word in phrase
+            ):
+                words_counter[" ".join(phrase)] += 1
         words_list = vectorizer.get_feature_names_out()
         counts = X.toarray().sum(axis=0)
 
