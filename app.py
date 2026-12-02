@@ -205,7 +205,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
         filtered_lemmas = [
             word
             for word in lemmas
-            if word not in all_stopwords and len(word) > 2
+            if word not in all_stopwords and len(word) > 1
         ]
 
         words_counter = Counter(filtered_lemmas)
@@ -220,7 +220,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
                 phrase = sequence[i:i + 2]
 
                 if all(
-                    word not in all_stopwords and len(word) > 2
+                    word not in all_stopwords and len(word) > 1
                     for word in phrase
                 ):
                     words_counter[" ".join(phrase)] += 1
@@ -235,7 +235,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
                 phrase = sequence[i:i + 3]
 
                 if all(
-                    word not in all_stopwords and len(word) > 2
+                    word not in all_stopwords and len(word) > 1
                     for word in phrase
                 ):
                     words_counter[" ".join(phrase)] += 1
