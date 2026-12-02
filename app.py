@@ -151,6 +151,7 @@ slovak_stopwords = [
     "(", ")", ",", ".", "jeho", "jej", "viacero", "pričom", "ich", "mať", "sem", "dva", "tri", "najmä", "aký", "medzi", "tento"
 ]
 
+
 if uploaded_file and input_mode == "Tradičné spracovanie textu":
 
     df = pd.read_csv(uploaded_file)
@@ -175,97 +176,92 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     ]
 
     text = " ".join(abstracts)
-    
+
+    # Štatistiky datasetu
     st.subheader("Štatistiky datasetu")
-    lemmas = words
-    # 1. počet abstraktov
-    num_abstracts = len(df)
 
-    # 2. text
-    text = " ".join(df["abstrakt"].astype(str))
-
-    # 3. lematizácia
-    # Základné štatistiky
     num_tokens = len(re.findall(r"\b\w+\b", text.lower()))
     num_lemmas = len(lemmas)
     num_unique_lemmas = len(set(lemmas))
 
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Abstrakty", len(df))
+    col1.metric("Abstrakty", len(abstracts))
     col2.metric("Tokeny", num_tokens)
     col3.metric("Lemy", num_lemmas)
     col4.metric("Unikátne lemy", num_unique_lemmas)
 
-  # STOP SLOVÁ
+    # STOP SLOVÁ
     custom_stopwords = [
-    w.strip().lower()
-    for w in stopwords_input.split(",")
-    if w.strip()
-]
-
-all_stopwords = set(slovak_stopwords + custom_stopwords)
-
-# FILTROVANIE A TVORBA VÝRAZOV
-if ngram_type == "Jednoslovné":
-
-    filtered_lemmas = [
-        word
-        for word in lemmas
-        if word not in all_stopwords and len(word) > 2
+        w.strip().lower()
+        for w in stopwords_input.split(",")
+        if w.strip()
     ]
 
-    words_counter = Counter(filtered_lemmas)
+    all_stopwords = set(slovak_stopwords + custom_stopwords)
 
-elif ngram_type == "Bigramy":
+    # FILTROVANIE A TVORBA VÝRAZOV
+    if ngram_type == "Jednoslovné":
 
-    words_counter = Counter()
+        filtered_lemmas = [
+            word
+            for word in lemmas
+            if word not in all_stopwords and len(word) > 2
+        ]
 
-    for sequence in sequences:
-        for i in range(len(sequence) - 1):
+        words_counter = Counter(filtered_lemmas)
 
-            phrase = sequence[i:i + 2]
+    elif ngram_type == "Bigramy":
 
-            if all(
-                word not in all_stopwords and len(word) > 2
-                for word in phrase
-            ):
-                words_counter[" ".join(phrase)] += 1
+        words_counter = Counter()
 
-else:  # Trigramy
+        for sequence in sequences:
+            for i in range(len(sequence) - 1):
 
-    words_counter = Counter()
+                phrase = sequence[i:i + 2]
 
-    for sequence in sequences:
-        for i in range(len(sequence) - 2):
+                if all(
+                    word not in all_stopwords and len(word) > 2
+                    for word in phrase
+                ):
+                    words_counter[" ".join(phrase)] += 1
 
-            phrase = sequence[i:i + 3]
+    else:  # Trigramy
 
-            if all(
-                word not in all_stopwords and len(word) > 2
-                for word in phrase
-            ):
-                words_counter[" ".join(phrase)] += 1
-        words_list = vectorizer.get_feature_names_out()
-        counts = X.toarray().sum(axis=0)
+        words_counter = Counter()
 
-        words_counter = Counter(
-            dict(zip(words_list, counts))
-    )
+        for sequence in sequences:
+            for i in range(len(sequence) - 2):
 
-    # 4. filter min frequency
+                phrase = sequence[i:i + 3]
+
+                if all(
+                    word not in all_stopwords and len(word) > 2
+                    for word in phrase
+                ):
+                    words_counter[" ".join(phrase)] += 1
+
+    # Filter minimálnej frekvencie
     words_counter = Counter(
         {w: c for w, c in words_counter.items() if c >= min_freq}
     )
-    # 5. TOP N (tu sa používa slider)
+
+    # Výber najčastejších výrazov
     words_counter = Counter(
         dict(words_counter.most_common(n_words))
     )
+
+    # MASKA
     mask = None
+
     if mask_type != "Žiadny":
         img = Image.open(mask_paths[mask_type]).convert("L")
         mask = 255 - np.array(img)
-        
-    # 5. WORDCLOUD
+
+    # WORDCLOUD
+    if not words_counter:
+        st.warning("Pre zvolené nastavenia sa nenašli žiadne výrazy.")
+        st.stop()
+
     wc = WordCloud(
         width=800,
         height=400,
@@ -280,20 +276,22 @@ else:  # Trigramy
     ).generate_from_frequencies(words_counter)
 
     fig, ax = plt.subplots(figsize=(12, 6))
-    ax.imshow(wc, interpolation='bilinear')
+    ax.imshow(wc, interpolation="bilinear")
     ax.axis("off")
 
     st.pyplot(fig)
+
     import io
 
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
     buf.seek(0)
-    st.subheader("Top slová")
+
+    # Tabuľka frekvencií
     top_df = pd.DataFrame(
         words_counter.most_common(n_words),
         columns=["Slovo", "Frekvencia"]
-)
+    )
 
     st.subheader("Frekvencie slov")
     st.dataframe(top_df)
@@ -305,14 +303,15 @@ else:  # Trigramy
         data=csv,
         file_name="frekvencie_slov.csv",
         mime="text/csv"
-)
+    )
 
     st.download_button(
         label="Stiahnuť tagcloud ako PNG",
         data=buf,
         file_name="tagcloud.png",
         mime="image/png"
-)
+    )
+
     
 elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
 
