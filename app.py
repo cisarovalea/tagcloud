@@ -164,9 +164,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
 
     df = pd.read_csv(
         uploaded_file,
-        encoding="utf-8-sig",
-        sep=None,
-        engine="python"
+        encoding="utf-8-sig"
 )
 
     df.columns = [
