@@ -30,6 +30,7 @@ if not model:
     st.error("Nepodarilo sa načítať UDPipe model! Skontroluj cestu a súbor v repozitári.")
     st.stop()
 
+@st.cache_data
 def lemmatize_sentences_udpipe(text):
     """
     Vstup: text jedného abstraktu
