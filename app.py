@@ -16,8 +16,16 @@ mask_paths = {
     "Oblak": "masks/cloud.png"
 }
 
+
 MODEL_PATH = "slovak-snk-ud-2.5-191206.udpipe"
-model = ufal.udpipe.Model.load(MODEL_PATH)
+
+@st.cache_resource
+def load_udpipe_model():
+    loaded_model = ufal.udpipe.Model.load(MODEL_PATH)
+    return loaded_model
+
+model = load_udpipe_model()
+
 if not model:
     st.error("Nepodarilo sa načítať UDPipe model! Skontroluj cestu a súbor v repozitári.")
     st.stop()
