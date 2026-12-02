@@ -168,9 +168,19 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
         st.error("CSV súbor musí obsahovať stĺpec 'abstrakt'.")
         st.stop()
 
-    abstracts = df["abstrakt"].dropna().astype(str)
+    abstracts = (
+        df["abstrakt"]
+        .dropna()
+        .astype(str)
+        .str.strip()
+)
 
-    # Lematizácia každého abstraktu samostatne
+    abstracts = abstracts[abstracts != ""]
+
+    if abstracts.empty:
+        st.error("CSV súbor neobsahuje žiadne neprázdne abstrakty.")
+        st.stop()
+
     sequences = []
 
     for abstract in abstracts:
