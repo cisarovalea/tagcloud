@@ -180,7 +180,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     # Štatistiky datasetu
     st.subheader("Štatistiky datasetu")
 
-    num_tokens = len(re.findall(r"\b\w+\b", text.lower()))
+    num_tokens = len(lemmas)
     num_lemmas = len(lemmas)
     num_unique_lemmas = len(set(lemmas))
 
