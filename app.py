@@ -162,7 +162,12 @@ slovak_stopwords = [
 
 if uploaded_file and input_mode == "Tradičné spracovanie textu":
 
-    df = pd.read_csv(uploaded_file)
+    df = pd.read_csv(
+        uploaded_file,
+        encoding="utf-8-sig",
+        sep=None,
+        engine="python"
+)
 
     if "abstrakt" not in df.columns:
         st.error("CSV súbor musí obsahovať stĺpec 'abstrakt'.")
@@ -367,10 +372,16 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
 }
     
     # Vizualizácia
+    if not words_counter:
+        st.warning("Pre zvolené nastavenia sa nenašli žiadne pojmy.")
+        st.stop()
+
     mask = None
     if mask_type != "Žiadny":
         img = Image.open(mask_paths[mask_type]).convert("L")
         mask = 255 - np.array(img)
+
+    wc = WordCloud(
 
     wc = WordCloud(
         width=800,
