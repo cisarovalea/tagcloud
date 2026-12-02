@@ -333,6 +333,10 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
     df_ai = df_ai.dropna(subset=["vaha"])
     df_ai = df_ai[df_ai["pojem"] != ""]
 
+    if not df_ai["vaha"].isin([1, 2, 3]).all():
+        st.error("Váhy musia byť v rozsahu 1 až 3.")
+        st.stop()
+
     ai_weights = dict(zip(df_ai["pojem"], df_ai["vaha"]))
 
     words_counter = {
