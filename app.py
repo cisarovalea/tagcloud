@@ -313,6 +313,7 @@ else:  # Trigramy
         file_name="tagcloud.png",
         mime="image/png"
 )
+    
 elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
 
     df_ai = pd.read_csv(uploaded_file, encoding="utf-8-sig", sep=None, engine="python")
