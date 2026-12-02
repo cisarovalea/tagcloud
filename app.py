@@ -87,16 +87,7 @@ def lemmatize_sentences_udpipe(text):
 
     return sequences
     
-    lemmas = []
-    for line in processed.split("\n"):
-        if line.startswith("#") or line.strip() == "":
-            continue
-        parts = line.split("\t")
-        if len(parts) >= 4:
-            lemma = parts[2]
-            lemmas.append(lemma.lower())
-    return lemmas
-    
+ 
 with st.sidebar:
     st.title("Nastavenia")
     input_mode = st.radio(
