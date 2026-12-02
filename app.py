@@ -40,9 +40,9 @@ def lemmatize_sentences_udpipe(text):
         model,
         "tokenize",
         ufal.udpipe.Pipeline.DEFAULT,
-        ufal.udpipe.Pipeline.DEFAULT,
+        ufal.udpipe.Pipeline.NONE,
         "conllu"
-    )
+)
 
     processed = pipeline.process(text)
 
