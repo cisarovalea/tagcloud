@@ -197,7 +197,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     col4.metric("Unikátne lemy", num_unique_lemmas)
 
   # STOP SLOVÁ
-custom_stopwords = [
+    custom_stopwords = [
     w.strip().lower()
     for w in stopwords_input.split(",")
     if w.strip()
@@ -313,7 +313,7 @@ else:  # Trigramy
         file_name="tagcloud.png",
         mime="image/png"
 )
-elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
+    elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
 
     df_ai = pd.read_csv(uploaded_file, encoding="utf-8-sig", sep=None, engine="python")
 
