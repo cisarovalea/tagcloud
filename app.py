@@ -382,8 +382,6 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         mask = 255 - np.array(img)
 
     wc = WordCloud(
-
-    wc = WordCloud(
         width=800,
         height=400,
         background_color=bg_color,
