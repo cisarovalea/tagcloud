@@ -69,11 +69,9 @@ def lemmatize_sentences_udpipe(text):
         token_id = parts[0]
         upos = parts[3]
 
-        # Preskočenie viacslovných a pomocných tokenov
         if "-" in token_id or "." in token_id:
             continue
 
-        # Interpunkcia ukončí aktuálnu skupinu slov
         if upos == "PUNCT":
             if current_sequence:
                 sequences.append(current_sequence)
@@ -187,7 +185,6 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     for abstract in abstracts:
         sequences.extend(lemmatize_sentences_udpipe(abstract))
 
-    # Zoznam všetkých lem pre štatistiky
     lemmas = [
         word
         for sequence in sequences
@@ -196,7 +193,6 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
 
     text = " ".join(abstracts)
 
-    # Štatistiky datasetu
     st.subheader("Štatistiky datasetu")
 
     num_tokens = len(lemmas)
@@ -208,7 +204,6 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     col3.metric("Unikátne lemy", num_unique_lemmas)
 
 
-    # STOP SLOVÁ
     custom_stopwords = [
         w.strip().lower()
         for w in stopwords_input.split(",")
@@ -217,7 +212,6 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
 
     all_stopwords = set(slovak_stopwords + custom_stopwords)
 
-    # FILTROVANIE A TVORBA VÝRAZOV
     if ngram_type == "Jednoslovné":
 
         filtered_lemmas = [
@@ -243,7 +237,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
                 ):
                     words_counter[" ".join(phrase)] += 1
 
-    else:  # Trigramy
+    else:  
 
         words_counter = Counter()
 
@@ -258,24 +252,20 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
                 ):
                     words_counter[" ".join(phrase)] += 1
 
-    # Filter minimálnej frekvencie
     words_counter = Counter(
         {w: c for w, c in words_counter.items() if c >= min_freq}
     )
 
-    # Výber najčastejších výrazov
     words_counter = Counter(
         dict(words_counter.most_common(n_words))
     )
 
-    # MASKA
     mask = None
 
     if mask_type != "Žiadny":
         img = Image.open(mask_paths[mask_type]).convert("L")
         mask = 255 - np.array(img)
 
-    # WORDCLOUD
     if not words_counter:
         st.warning("Pre zvolené nastavenia sa nenašli žiadne výrazy.")
         st.stop()
@@ -305,7 +295,6 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     fig.savefig(buf, format="png")
     buf.seek(0)
 
-    # Tabuľka frekvencií
     top_df = pd.DataFrame(
         words_counter.most_common(n_words),
         columns=["Slovo", "Frekvencia"]
@@ -367,7 +356,6 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         for word, weight in ai_weights.items()
 }
     
-    # Vizualizácia
     if not words_counter:
         st.warning("Pre zvolené nastavenia sa nenašli žiadne pojmy.")
         st.stop()
@@ -399,7 +387,6 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
     fig.savefig(buf, format="png")
     buf.seek(0)
 
-    # Tabuľka pojmov a váh
     top_df = pd.DataFrame(
         ai_weights.items(),
         columns=["Pojem", "Váha"]
@@ -424,5 +411,3 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         mime="image/png"
     )
     
-
-
