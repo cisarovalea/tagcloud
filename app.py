@@ -149,7 +149,7 @@ slovak_stopwords = [
     "sa", "pretože", "keď", "ktorý", "ktorá", "ktoré", "teda", "táto",
     "podľa", "napriek", "byť", "zároveň", "vrátane", "mnohý", "určený", "toto", "ona", "on",
     "(", ")", "jeho", "jej", "viacero", "pričom", "ich", "mať", "sem", "dva", "tri",
-    "najmä", "aký", "medzi", "tento", "taktiež", "či", "čo", "náš", "môcť"
+    "najmä", "aký", "medzi", "tento", "taktiež", "či", "čo", "náš", "môcť", "by"
 ]
 
 
