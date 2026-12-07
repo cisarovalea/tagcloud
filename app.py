@@ -143,10 +143,10 @@ else:
     )
 
 slovak_stopwords = [
-    "a", "aby", "aj", "ale", "ani", "ako", "ani", "sa", "som", "si", "sú", "je",
+    "a", "aby", "aj", "ale", "ani", "ako", "som", "si", "sú", "je",
     "že", "zo", "za", "na", "v", "do", "po", "pre", "od", "k", "so", "bez", "o",
-    "alebo", "tak", "ten", "tá", "to", "s", "sa", "sú", "sa", "už", "do", "pri",
-    "sa", "ako", "pretože", "keď", "ktorý", "ktorá", "ktoré", "ale", "teda", "táto",
+    "alebo", "tak", "ten", "tá", "to", "s", "už", "pri",
+    "sa", "pretože", "keď", "ktorý", "ktorá", "ktoré", "teda", "táto",
     "podľa", "napriek", "byť", "zároveň", "vrátane", "mnohý", "určený", "toto", "ona", "on",
     "(", ")", "jeho", "jej", "viacero", "pričom", "ich", "mať", "sem", "dva", "tri",
     "najmä", "aký", "medzi", "tento", "taktiež", "či", "čo", "náš", "môcť"
