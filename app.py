@@ -96,19 +96,22 @@ with st.sidebar:
         "Generatívny výstup (pojmy a váhy)"
     ]
 )
-    st.subheader("NLP")
-    ngram_type = st.selectbox(
-        "Typ výrazov",
-        ["Jednoslovné", "Bigramy", "Trigramy"]
-    )
-    stopwords_input = st.text_area(
-        "Vlastné stop slová (oddelené čiarkou)",
-        "bakalársky,bakalárský,cieľ,práca,časť,praktický,teória,teoretický,jednotlivý,uvedený,preskúmať,vhodný,následne,možnosť,zaoberať,venovať,slúžiť,oblasť,prostredníctvom"
-    )
-    min_freq = st.slider(
-        "Minimálna frekvencia",
-        1, 20, 1
-    )
+    
+    if input_mode == "Tradičné spracovanie textu":
+        st.subheader("NLP")
+        ngram_type = st.selectbox(
+            "Typ výrazov",
+            ["Jednoslovné", "Bigramy", "Trigramy"]
+        )
+        stopwords_input = st.text_area(
+            "Vlastné stop slová (oddelené čiarkou)",
+            "bakalársky,bakalárský,cieľ,práca,časť,praktický,teória,teoretický,jednotlivý,uvedený,preskúmať,vhodný,následne,možnosť,zaoberať,venovať,slúžiť,oblasť,prostredníctvom"
+        )
+        min_freq = st.slider(
+            "Minimálna frekvencia",
+            1, 20, 1
+        )
+
     st.subheader("Vizualizácia")
     n_words = st.slider(
         "Počet slov",
