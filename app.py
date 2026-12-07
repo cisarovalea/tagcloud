@@ -289,13 +289,13 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
     ax.axis("off")
 
     st.pyplot(fig)
-
+    
     import io
 
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
     buf.seek(0)
-
+    plt.close(fig)
     top_df = pd.DataFrame(
         words_counter.most_common(n_words),
         columns=["Slovo", "Frekvencia"]
