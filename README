@@ -1,16 +1,12 @@
-Aplikácia využíva nástroj UDPipe a predtrénovaný jazykový model
-**Slovak-SNK UD 2.5** na tokenizáciu, morfologické značkovanie
-a lematizáciu slovenských textov.
+Aplikácia využíva nástroj UDPipe a predtrénovaný jazykový model **Slovak-SNK UD 2.5** na tokenizáciu, morfologické značkovanie a lematizáciu slovenských textov.
 
 - **Názov modelu:** Slovak-SNK UD 2.5
-- **Verzia:** Universal Dependencies 2.5 (191206)
-- **Zdroj modelu:** https://github.com/jwijffels/udpipe.models.ud.2.5
-- **Pôvod modelov:** Universal Dependencies 2.5
-- **Licencia modelu:** Creative Commons
-  Attribution-NonCommercial-ShareAlike 4.0 International
-  (CC BY-NC-SA 4.0)
-- **Text licencie:** `LICENSE-UDPIPE-MODEL`
+- **Modelový balík:** Universal Dependencies 2.5 Models for UDPipe (2019-12-06)
+- **Autori modelového balíka:** Milan Straka a Jana Straková
+- **Zdroj modelu:** https://hdl.handle.net/11234/1-3131
+- **Distribučný repozitár:** https://github.com/jwijffels/udpipe.models.ud.2.5
+- **Trénovacie dáta:** Universal Dependencies – Slovak-SNK
+- **Licencia modelu:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+- **Text licencie:** LICENSE-UDPIPE-MODEL
 
-Model je v aplikácii použitý bez úprav. Úpravy sa týkajú
-vlastného spôsobu spracovania textu v zdrojovom kóde aplikácie,
-nie samotného jazykového modelu.
+Model je v aplikácii použitý bez úprav. Úpravy sa týkajú vlastného spôsobu spracovania textu v zdrojovom kóde aplikácie, nie samotného jazykového modelu.
