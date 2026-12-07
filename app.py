@@ -107,7 +107,7 @@ with st.sidebar:
     )
     min_freq = st.slider(
         "Minimálna frekvencia",
-        1, 20, 2
+        1, 20, 1
     )
     st.subheader("Vizualizácia")
     n_words = st.slider(
