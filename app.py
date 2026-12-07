@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-import re
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 from collections import Counter
@@ -387,7 +386,8 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
     buf.seek(0)
-
+    plt.close(fig)
+    
     top_df = pd.DataFrame(
         ai_weights.items(),
         columns=["Pojem", "Váha"]
