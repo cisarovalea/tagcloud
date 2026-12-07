@@ -392,7 +392,7 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         ai_weights.items(),
         columns=["Pojem", "Váha"]
 ).sort_values("Váha", ascending=False)
-
+    top_df.index = range(1, len(top_df) + 1)
     st.subheader("Pojmy a ich váhy")
     st.dataframe(top_df)
 
