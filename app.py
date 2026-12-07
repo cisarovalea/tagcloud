@@ -103,7 +103,7 @@ with st.sidebar:
     )
     stopwords_input = st.text_area(
         "Vlastné stop slová (oddelené čiarkou)",
-        "bakalársky,bakalárský,cieľ,práca,analýza,časť,praktický,teória,teoretický,jednotlivý,prirodzený,uvedený,preskúmať,vhodný,následne,možnosť,zaoberať,venovať,slúžiť,oblasť,prostredníctvom"
+        "bakalársky,bakalárský,cieľ,práca,analýza,časť,praktický,teória,teoretický,jednotlivý,uvedený,preskúmať,vhodný,následne,možnosť,zaoberať,venovať,slúžiť,oblasť,prostredníctvom"
     )
     min_freq = st.slider(
         "Minimálna frekvencia",
