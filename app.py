@@ -414,6 +414,7 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
 st.caption("""
 **Použitý jazykový model:** Slovak-SNK UD 2.5
 Autori modelového balíka: Milan Straka a Jana Straková.
-Zdroj: [Universal Dependencies 2.5 Models for UDPipe](https://hdl.handle.net/11234/1-3131).
+Zdroj: [Universal Dependencies 2.5 Models for UDPipe (2019-12-06)](https://hdl.handle.net/11234/1-3131).
 Licencia: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Model bol použitý bez úprav.
 """)
