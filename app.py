@@ -300,7 +300,7 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
         words_counter.most_common(n_words),
         columns=["Slovo", "Frekvencia"]
     )
-
+    top_df.index = range(1, len(top_df) + 1)
     st.subheader("Frekvencie slov")
     st.dataframe(top_df)
 
