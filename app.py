@@ -5,7 +5,6 @@ from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 from collections import Counter
 import ufal.udpipe
-from sklearn.feature_extraction.text import CountVectorizer
 import numpy as np
 from PIL import Image
 
@@ -193,8 +192,6 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
         for sequence in sequences
         for word in sequence
     ]
-
-    text = " ".join(abstracts)
 
     st.subheader("Štatistiky datasetu")
 
