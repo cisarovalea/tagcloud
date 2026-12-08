@@ -115,7 +115,8 @@ with st.sidebar:
         n_words = st.slider("Počet slov", 10, 200, 50)
     colormap = st.selectbox("Farebná schéma", ["viridis", "plasma", "magma", "cividis"])
     bg_color = st.selectbox("Pozadie", ["white", "black"])
-    mask_type = st.selectbox("Tvar tagcloudu", ["Žiadny", "Kruh", "Hviezda", "Srdce", "Oblak"])
+    if input_mode == "Tradičné spracovanie textu":
+        mask_type = st.selectbox("Tvar tagcloudu", ["Žiadny", "Kruh", "Hviezda", "Srdce", "Oblak"])
     
 st.title("Tagcloud systém pre abstrakty záverečných prác")
 if input_mode == "Tradičné spracovanie textu":
@@ -350,17 +351,11 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         st.warning("Pre zvolené nastavenia sa nenašli žiadne pojmy.")
         st.stop()
 
-    mask = None
-    if mask_type != "Žiadny":
-        img = Image.open(mask_paths[mask_type]).convert("L")
-        mask = 255 - np.array(img)
-
-    wc = WordCloud(
+   wc = WordCloud(
         width=800,
         height=400,
         background_color=bg_color,
         colormap=colormap,
-        mask=mask,
         contour_width=1,
         contour_color="white",
         random_state=42
