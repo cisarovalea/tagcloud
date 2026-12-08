@@ -341,12 +341,12 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         .to_dict()
 )
 
-    words_counter = {
+    cloud_weights = {
         word: weight ** 2
         for word, weight in ai_weights.items()
 }
     
-    if not words_counter:
+    if not cloud_weights:
         st.warning("Pre zvolené nastavenia sa nenašli žiadne pojmy.")
         st.stop()
 
@@ -358,7 +358,7 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         contour_width=1,
         contour_color="white",
         random_state=42
-    ).generate_from_frequencies(words_counter)
+    ).generate_from_frequencies(cloud_weights)
 
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.imshow(wc, interpolation="bilinear")
