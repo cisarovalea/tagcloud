@@ -351,14 +351,14 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         st.warning("Pre zvolené nastavenia sa nenašli žiadne pojmy.")
         st.stop()
 
-       wc = WordCloud(
-           width=800,
-           height=400,
-           background_color=bg_color,
-           colormap=colormap,
-           contour_width=1,
-           contour_color="white",
-           random_state=42
+    wc = WordCloud(
+        width=800,
+        height=400,
+        background_color=bg_color,
+        colormap=colormap,
+        contour_width=1,
+        contour_color="white",
+        random_state=42
     ).generate_from_frequencies(words_counter)
 
     fig, ax = plt.subplots(figsize=(12, 6))
