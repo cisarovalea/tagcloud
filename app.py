@@ -4,6 +4,7 @@ from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 from collections import Counter
 import ufal.udpipe
+import io
 import numpy as np
 from PIL import Image
 
@@ -280,8 +281,6 @@ if uploaded_file and input_mode == "Tradičné spracovanie textu":
 
     st.pyplot(fig)
     
-    import io
-
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
     buf.seek(0)
@@ -366,7 +365,6 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
     ax.axis("off")
     st.pyplot(fig)
 
-    import io
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
     buf.seek(0)
