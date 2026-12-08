@@ -360,7 +360,6 @@ elif uploaded_file and input_mode == "Generatívny výstup (pojmy a váhy)":
         height=400,
         background_color=bg_color,
         colormap=colormap,
-        max_words=n_words,
         mask=mask,
         contour_width=1,
         contour_color="white",
