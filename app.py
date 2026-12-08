@@ -111,22 +111,12 @@ with st.sidebar:
         )
 
     st.subheader("Vizualizácia")
-    n_words = st.slider(
-        "Počet slov",
-        10, 200, 50
-    )
-    colormap = st.selectbox(
-        "Farebná schéma",
-        ["viridis", "plasma", "magma", "cividis"]
-    )
-    bg_color = st.selectbox(
-        "Pozadie",
-        ["white", "black"]
-    )
-    mask_type = st.selectbox(
-        "Tvar tagcloudu",
-        ["Žiadny", "Kruh", "Hviezda", "Srdce", "Oblak"]
-)
+    if input_mode == "Tradičné spracovanie textu":
+        n_words = st.slider("Počet slov", 10, 200, 50)
+    colormap = st.selectbox("Farebná schéma", ["viridis", "plasma", "magma", "cividis"])
+    bg_color = st.selectbox("Pozadie", ["white", "black"])
+    mask_type = st.selectbox("Tvar tagcloudu", ["Žiadny", "Kruh", "Hviezda", "Srdce", "Oblak"])
+    
 st.title("Tagcloud systém pre abstrakty záverečných prác")
 if input_mode == "Tradičné spracovanie textu":
     uploaded_file = st.file_uploader(
